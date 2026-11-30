@@ -1,5 +1,6 @@
 using BoardGamesMini.Services.Contracts;
 using Microsoft.AspNetCore.Mvc;
+using SchollLibraryMini.Web.Models.BoardGames;
 
 namespace SchollLibraryMini.Web.Controllers;
 
@@ -14,8 +15,12 @@ public class BoardGamesController : Controller
 
     public IActionResult Index()
     {
-        var boardGames = _boardGameService.GetAll();
-        return View(boardGames);
+        var viewModel = new BoardGamesIndexViewModel
+        {
+            BoardGames = _boardGameService.GetAll()
+        };
+
+        return View(viewModel);
     }
 
     public IActionResult Create()

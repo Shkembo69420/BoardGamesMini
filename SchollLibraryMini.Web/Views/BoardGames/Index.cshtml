@@ -1,4 +1,4 @@
-@model IEnumerable<BoardGamesMini.Data.Entities.BoardGame>
+@model SchollLibraryMini.Web.Models.BoardGames.BoardGamesIndexViewModel
 
 @{
     ViewData["Title"] = "Настолни игри";
@@ -12,7 +12,7 @@
     </a>
 </p>
 
-@if (!Model.Any())
+@if (!Model.BoardGames.Any())
 {
     <p>Все още няма добавени настолни игри.</p>
 }
@@ -30,14 +30,14 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var game in Model)
+            @foreach (var game in Model.BoardGames)
             {
                 <tr>
                     <td>@game.Name</td>
-                    <td>@game.Category.Name</td>
+                    <td>@game.CategoryName</td>
                     <td>@game.MinPlayers</td>
                     <td>@game.MaxPlayers</td>
-                    <td>@game.Publisher.Name</td>
+                    <td>@game.PublisherName</td>
                     <td>@game.Description</td>
                 </tr>
             }
