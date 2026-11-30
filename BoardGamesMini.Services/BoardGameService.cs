@@ -1,7 +1,6 @@
 using BoardGamesMini.Data;
-using BoardGamesMini.Data.Entities;
 using BoardGamesMini.Services.Contracts;
-using Microsoft.EntityFrameworkCore;
+using BoardGamesMini.Services.DTOs;
 
 namespace BoardGamesMini.Services;
 
@@ -14,12 +13,20 @@ public class BoardGameService : IBoardGameService
         _context = context;
     }
 
-    public List<BoardGame> GetAll()
+    public List<BoardGameListDto> GetAll()
     {
         return _context.BoardGames
-            .Include(game => game.Category)
-            .Include(game => game.Publisher)
             .OrderBy(game => game.Name)
+            .Select(game => new BoardGameListDto
+            {
+                Id = game.Id,
+                Name = game.Name,
+                CategoryName = game.Category.Name,
+                MinPlayers = game.MinPlayers,
+                MaxPlayers = game.MaxPlayers,
+                PublisherName = game.Publisher.Name,
+                Description = game.Description
+            })
             .ToList();
     }
 }

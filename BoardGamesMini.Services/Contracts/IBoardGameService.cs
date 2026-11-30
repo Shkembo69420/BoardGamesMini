@@ -1,8 +1,8 @@
-using BoardGamesMini.Data.Entities;
+using BoardGamesMini.Services.DTOs;
 
 namespace BoardGamesMini.Services.Contracts;
 
 public interface IBoardGameService
 {
-    List<BoardGame> GetAll();
+    List<BoardGameListDto> GetAll();
 }
