@@ -12,6 +12,7 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.13">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
     <ProjectReference Include="..\BoardGamesMini.Data\BoardGamesMini.Data.csproj" />
     <ProjectReference Include="..\BoardGamesMini.Services\BoardGamesMini.Services.csproj" />
   </ItemGroup>

@@ -7,4 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="..\BoardGamesMini.Data\BoardGamesMini.Data.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
+  </ItemGroup>
 </Project>
