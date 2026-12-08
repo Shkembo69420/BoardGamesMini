@@ -32,3 +32,15 @@ Update-Database -Project BoardGamesMini.Data -StartupProject SchollLibraryMini.W
 5. Стартирайте `SchollLibraryMini.Web` и отворете `/BoardGames`.
 
 Първата SQL Server миграция е `InitialSqlServerCreate`. Тя създава таблиците `Categories`, `Publishers` и `BoardGames`, заедно с първичните и външните ключове и индексите. В Development среда `DemoData` добавя примерни категории, издатели и игри.
+
+## Етап 6 – Създаване на настолна игра, валидация и AutoMapper
+
+- `BoardGameCreateViewModel` във Web приема и валидира данните от формата.
+- `BoardGameCreateDto` в Services пренася данните към сервизния слой.
+- `ValidPlayerRangeAttribute` проверява дали максималният брой играчи не е по-малък от минималния.
+- `BoardGameService.NameExists` проверява за дублирано име чрез базата данни.
+- `BoardGameService.Create` създава ентити и записва новата игра.
+- `BoardGameMappingProfile` конфигурира AutoMapper за ViewModel към DTO.
+- Antiforgery защитата е регистрирана глобално чрез `AutoValidateAntiforgeryTokenAttribute`; POST формата генерира token автоматично чрез Form Tag Helper.
+
+Проверки: валидно добавяне; празно име/описание; прекалено дълги текстове; стойности извън диапазон; максимален брой играчи под минималния; дублирано име; заявка без antiforgery token (очаква се HTTP 400 и без нов запис).
